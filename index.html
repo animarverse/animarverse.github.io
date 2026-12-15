@@ -152,6 +152,15 @@ legend{font:800 13px/1 var(--titulo);letter-spacing:3px;text-transform:uppercase
 .faz{margin-top:34px;padding:24px;background:var(--card);border:1px solid var(--linha);border-radius:16px}
 @media(min-width:760px){.faz{columns:2;column-gap:44px}.faz li{break-inside:avoid}}
 
+/* ---------- o que você recebe ---------- */
+.recebe{display:grid;gap:16px;margin-top:30px}
+.recebe figure{margin:0;background:var(--card);border:1px solid var(--linha);border-radius:18px;overflow:hidden}
+.recebe img{width:100%;aspect-ratio:1;object-fit:cover}
+.recebe figcaption{padding:4px 22px 24px}
+.recebe h3{font-size:26px}.recebe p{margin:0;color:var(--txt2);font-size:16px}
+.recebe .so{border-color:var(--g)}.recebe .chip{margin-bottom:12px;font-size:11px;padding:5px 9px}
+@media(min-width:700px){.recebe{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.recebe{grid-template-columns:repeat(4,1fr)}}
 /* ---------- passos ---------- */
 .passos{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:14px;counter-reset:p}
 .passos li{counter-increment:p;position:relative;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px 22px 22px 86px;min-height:110px}
@@ -277,131 +286,27 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:12.5px;t
 </div>
 
 <main>
-<section class="dor">
-  <div class="w">
-    <div class="kick">O problema</div>
-    <h2>Ideia você tem. <span class="it">Animar</span> é que trava.</h2>
-    <div class="tres">
-      <article class="card"><span class="n">01</span><h3>Animador custa caro</h3><p>Um episódio feito por estúdio sai caro. Pra postar toda semana, a conta não fecha.</p></article>
-      <article class="card"><span class="n">02</span><h3>Aprender leva meses</h3><p>Desenho, After Effects, Blender, edição. É muita ferramenta antes do primeiro vídeo sair.</p></article>
-      <article class="card"><span class="n">03</span><h3>Vídeo solto não prende</h3><p>Sem gancho, sem personagem fixo e sem continuação, ninguém volta pra ver o próximo.</p></article>
-    </div>
-    <p class="virada">A skill resolve <span class="sel"><i></i><span class="it">os três</span></span></p>
-  </div>
-</section>
-
-<section class="alt" id="monta">
-  <div class="w">
-    <div class="kick">Teste agora</div>
-    <h2>Monte o seu <span class="it">episódio 1</span></h2>
-    <p class="lead">Escolha três coisas. O texto que aparece é exatamente o que você manda pro Claude com a skill instalada.</p>
-    <div class="monta">
-      <form id="form">
-        <fieldset><legend>Quem é?</legend><div class="ops" data-g="quem"></div></fieldset>
-        <fieldset><legend>Onde começa?</legend><div class="ops" data-g="onde"></div></fieldset>
-        <fieldset style="margin-bottom:0"><legend>O que dá errado?</legend><div class="ops" data-g="erro"></div></fieldset>
-      </form>
-      <div>
-        <div class="pedido">
-          <figure><img id="cen" src="img/v2/turno-a.jpg" alt="Exemplo de cenário feito com a skill"></figure>
-          <div><span class="de">Seu pedido</span><p id="texto" aria-live="polite">Cria uma série animada sobre <b>uma entregadora da madrugada</b>. A história começa <b>numa cidade à noite</b> e <b>um portal abre do nada</b>. Faz o episódio 1.</p></div>
-        </div>
-        <div class="botoes"><button class="btn liso" id="copiar" type="button">Copiar o texto</button><a class="btn" href="#oferta">Quero a skill</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="w">
-    <div class="kick">Retenção</div>
-    <h2>O que segura a pessoa <span class="it">até o fim</span></h2>
-    <p class="lead">Três momentos do episódio de exemplo do kit. O guia ensina a colocar cada um na sua história.</p>
-    <div class="momentos">
-      <article><video src="img/v2/clip-gancho.mp4" poster="img/v2/clip-gancho.jpg" muted loop playsinline preload="none" aria-label="Abertura do episódio: mil anos apagado"></video><div><span class="num">01 · Gancho</span><h3>Começa no mistério</h3><p>A primeira frase já abre uma pergunta. A explicação vem depois.</p></div></article>
-      <article><video src="img/v2/clip-numero.mp4" poster="img/v2/clip-numero.jpg" muted loop playsinline preload="none" aria-label="Barra de vida do golem caindo"></video><div><span class="num">02 · Números</span><h3>Tem número mexendo</h3><p>A vida cai, o nível sobe, o tempo acaba. A pessoa fica pra ver onde para.</p></div></article>
-      <article><video src="img/v2/clip-voto.mp4" poster="img/v2/clip-voto.jpg" muted loop playsinline preload="none" aria-label="Enquete entre entrar no portal ou voltar pra forja"></video><div><span class="num">03 · Enquete</span><h3>Quem assiste decide</h3><p>O público escolhe a próxima parte nos comentários e volta pra ver se ganhou.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="w">
-    <div class="kick">Resultado</div>
-    <h2>O que sai <span class="it">do kit</span></h2>
-    <p class="lead">Tudo aqui foi gerado com a mesma skill que você recebe. A Última Forja é o episódio de exemplo. As outras cinco vêm prontas no Kit Completo.</p>
-    <div class="faixa" tabindex="0" role="group" aria-label="Séries feitas com o kit">
-      <figure><div class="q"><video src="img/v2/forja.mp4" poster="img/v2/forja.jpg" muted loop playsinline preload="none" aria-label="Trecho de A Última Forja"></video></div><figcaption><b>A Última Forja</b><span>Uma forja apagada há mil anos</span></figcaption></figure>
-      <figure><div class="q"><img src="img/v2/turno.jpg" alt="Duda diante de uma porta na rua à noite" loading="lazy"></div><figcaption><b>Turno da Noite</b><span>A entrega 47 chega meia-noite e um</span></figcaption></figure>
-      <figure><div class="q"><img src="img/v2/rei.jpg" alt="Rei Gosma com a barra de vida cheia" loading="lazy"></div><figcaption><b>Rei do Deserto</b><span>49 graus e um chefão de vida cheia</span></figcaption></figure>
-      <figure><div class="q"><img src="img/v2/caverna.jpg" alt="Personagem numa caverna de cristais" loading="lazy"></div><figcaption><b>Caverna 9</b><span>Nove cavernas no mapa. Esta é a décima</span></figcaption></figure>
-      <figure><div class="q"><img src="img/v2/escola.jpg" alt="Pedro na frente do castelo da escola" loading="lazy"></div><figcaption><b>Escola de Magos</b><span>O aluno nota 2 tenta um feitiço</span></figcaption></figure>
-      <figure><div class="q"><img src="img/v2/vila.jpg" alt="Vô Bento acordando na neve" loading="lazy"></div><figcaption><b>Vila Congelada</b><span>O avô acorda depois de 100 anos</span></figcaption></figure>
-    </div>
-    <p class="dica">Arraste para o lado →</p>
-    <ul class="chk faz">
-      <li>Personagens com expressões, poses, luz e sombra</li>
-      <li>Mundo 3D: campo, floresta, vila, cidade, castelo, caverna, vulcão, deserto e neve</li>
-      <li>Câmera de cinema: close, plano aberto, câmera baixa e por cima do ombro</li>
-      <li>Chefão, golem, figura de capuz, portal, cristais e baú</li>
-      <li>Legenda automática de 3 palavras com destaque</li>
-      <li>Painel de curiosidade e enquete "comenta 1 ou 2" no final</li>
-      <li>Efeitos sonoros automáticos e narração com ElevenLabs ou com a sua voz</li>
-      <li>Vídeo vertical 1080x1920 pronto pro Reels e o TikTok</li>
-    </ul>
-  </div>
-</section>
-
 <section>
   <div class="w">
     <div class="kick">Como funciona</div>
     <h2>Da ideia ao vídeo em <span class="it">3 passos</span></h2>
     <ol class="passos">
-      <li><h3>Instala a skill</h3><p>Uma vez só. O próprio Claude te guia, pede autorização e instala o que falta.</p></li>
-      <li><h3>Pede a série</h3><p>Escreve o tema e os personagens. O Claude cria o roteiro, as cenas e a curiosidade do episódio.</p></li>
-      <li><h3>Posta o episódio</h3><p>Sai um MP4 com legenda e enquete. O público vota, você pede a parte 2.</p></li>
+      <li><h3>Instala a skill</h3><p>Uma vez só. O Claude te guia e instala o que falta.</p></li>
+      <li><h3>Pede a série</h3><p>Escreve o tema em uma frase. O Claude cria o resto.</p></li>
+      <li><h3>Posta o episódio</h3><p>Sai o MP4 vertical com legenda e enquete.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="alt">
   <div class="w">
-    <div class="kick">O guia</div>
-    <h2>Dentro <span class="it">do guia</span></h2>
-    <p class="lead">24 páginas em PDF, feitas pra ler no celular. Da instalação ao post publicado, com os prompts prontos pra copiar.</p>
-    <div class="paginas" tabindex="0" role="group" aria-label="Páginas do guia">
-      <img src="img/v2/pdf-g01.jpg" alt="Capa do guia: Do prompt ao Reels" loading="lazy">
-      <img src="img/v2/pdf-g02.jpg" alt="Página: o que tem no seu kit" loading="lazy">
-      <img src="img/v2/pdf-g05.jpg" alt="Página: primeira conversa com a skill" loading="lazy">
-      <img src="img/v2/pdf-g10.jpg" alt="Página: por que animação prende" loading="lazy">
-      <img src="img/v2/pdf-g14.jpg" alt="Página: monte os cenários" loading="lazy">
-    </div>
-    <ul class="caps">
-      <li>Instale a skill com o Claude te guiando</li><li>Por que animação prende</li><li>Anatomia de um episódio que segura até o fim</li><li>Crie personagens que o público reconhece</li><li>Direção de câmera e cenários</li><li>Voz: ElevenLabs pago, grátis ou a sua</li><li>Legenda que prende</li><li>Do roteiro ao MP4</li><li>Postar e crescer com a enquete</li><li>Biblioteca de prompts</li><li>Se algo der errado</li>
-    </ul>
-  </div>
-</section>
-
-<section class="bonus">
-  <div class="w">
-    <div class="kick">Só no Kit Completo</div>
-    <h2>Caderno <span class="sel"><i></i><span class="it">de bônus</span></span></h2>
-    <p class="lead">Pra você não começar do zero: séries, temas e legendas já pensados.</p>
-    <div class="tres">
-      <figure><img src="img/v2/pdf-b03.jpg" alt="Página do bônus: série Turno da Noite" loading="lazy"><figcaption><span class="chip">Bônus 1</span><h3>5 séries prontas</h3><p>Personagens, mundo e o episódio 1 de cinco séries diferentes. É só pedir pra gerar e postar.</p></figcaption></figure>
-      <figure><img src="img/v2/painel.jpg" alt="Painel de curiosidade científica no episódio" loading="lazy"><figcaption><span class="chip">Bônus 2</span><h3>30 temas de ciência</h3><p>Curiosidades que prendem, cada uma com a frase de abertura pronta pro gancho do episódio.</p></figcaption></figure>
-      <figure><img src="img/v2/enquete.jpg" alt="Tela final com a enquete 1 ou 2" loading="lazy"><figcaption><span class="chip">Bônus 3</span><h3>Modelos de legenda</h3><p>Legendas de post feitas pra puxar comentário e fazer o público escolher o próximo episódio.</p></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="w">
-    <div class="kick">Pra quem é</div>
-    <h2>Feito pra <span class="it">você</span> se…</h2>
-    <div class="quem2">
-      <div class="card"><h3>É pra você</h3><ul class="chk"><li>Quer um perfil que cresce com conteúdo próprio</li><li>Tem ideia de história mas não sabe animar</li><li>Cria conteúdo e quer um formato que gera comentário</li><li>Quer usar IA de um jeito que ninguém do seu nicho usa</li></ul></div>
-      <div class="card"><h3 class="mut">Não é pra você</h3><ul class="chk nao"><li>Quer criar só pelo celular (a criação é no computador)</li><li>Não quer assinar o Claude</li><li>Procura animação 3D realista estilo cinema</li></ul></div>
+    <div class="kick">O que você recebe</div>
+    <h2>Tudo pra sua <span class="it">série</span></h2>
+    <div class="recebe">
+      <figure><img src="img/v2/kit-skill.jpg" alt="Pedido em uma frase vira episódio pronto" loading="lazy"><figcaption><h3>Skill Animarverse</h3><p>Roteiro, personagens, cenário 3D, câmera, legenda, sons e vídeo final.</p></figcaption></figure>
+      <figure><img src="img/v2/kit-guia.jpg" alt="Guia em PDF Do prompt ao Reels" loading="lazy"><figcaption><h3>Guia em PDF</h3><p>Do primeiro uso ao post publicado, com prompts prontos.</p></figcaption></figure>
+      <figure><img src="img/v2/kit-exemplo.jpg" alt="Episódio de exemplo A Última Forja" loading="lazy"><figcaption><h3>Episódio de exemplo</h3><p>A Última Forja, pronta pra você ver tudo funcionando.</p></figcaption></figure>
+      <figure class="so"><img src="img/v2/kit-series.jpg" alt="Cinco séries prontas" loading="lazy"><figcaption><span class="chip">Só no Kit Completo</span><h3>Caderno de bônus</h3><p>5 séries prontas, 30 temas de ciência e modelos de legenda.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -413,12 +318,10 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:12.5px;t
       <div class="kick">Quem criou</div>
       <h2>Feito por quem <span class="it">posta</span> todo dia</h2>
       <div class="arroba">@animarverso</div>
-      <p class="lead">Eu crio séries animadas com IA no meu perfil, como o Ferreiro Nível 3. Juntei tudo que funciona num método que qualquer pessoa consegue usar.</p>
-      <p class="lead" style="margin:0">No kit está o mesmo jeito de escrever episódio que prende, a skill que anima e os prompts que eu uso. Você escolhe o tema, os personagens e o mundo.</p>
+      <p class="lead" style="margin:0">Eu crio séries animadas com IA no meu perfil. No kit está o mesmo método, a skill que anima e os prompts que eu uso.</p>
     </div>
   </div>
 </section>
-
 <!-- OFERTA -->
 <section id="oferta" class="alt">
   <div class="w">
@@ -446,10 +349,7 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:12.5px;t
         <div class="parc">Pagamento único</div>
         <span class="eco">Você economiza R$ 27,10</span>
         <ul class="chk">
-          <li>Guia em PDF com 24 páginas</li>
-          <li>Skill Animarverse para o Claude</li>
-          <li>Episódio de exemplo: A Última Forja</li>
-          <li>Biblioteca de prompts</li>
+          <li>Tudo do Essencial</li>
           <li><b>5 séries prontas</b> pra gerar o episódio 1</li>
           <li><b>30 temas de ciência</b> com frase de abertura</li>
           <li><b>Modelos de legenda</b> que puxam comentário</li>
@@ -469,9 +369,7 @@ footer{padding-top:30px;padding-bottom:120px;color:var(--mut);font-size:12.5px;t
     <details><summary>Meu vídeo sai igual aos desta página?</summary><p>Sim, esse é o estilo: mundo 3D low-poly, personagens 2D dentro dele, câmera que anda no cenário, legenda, efeitos sonoros e enquete no final. Todas as cenas desta página foram geradas com a skill do kit. Os personagens, o tema e a história são os que você escolher.</p></details>
     <details><summary>Preciso saber programar?</summary><p>Não. Você conversa com o Claude em português e ele faz o resto. Na primeira vez, a própria skill pergunta o tema, pede sua autorização antes de instalar qualquer programa e cria as pastas pra você.</p></details>
     <details><summary>Preciso pagar o Claude?</summary><p>Sim. A skill funciona no app do Claude para computador, que precisa de uma assinatura paga (Pro ou superior). O kit não inclui a assinatura.</p></details>
-    <details><summary>Funciona no celular?</summary><p>A criação é no computador (Windows ou Mac), no app do Claude. O vídeo que sai de lá você manda pro celular e posta normalmente.</p></details>
     <details><summary>E a voz dos personagens?</summary><p>Você escolhe: ElevenLabs pago, ElevenLabs grátis (dá pra uns episódios por mês), gravar as falas com a sua voz ou usar outro gerador. A skill explica cada opção. Sem voz, o vídeo sai com legenda e já serve pra testar.</p></details>
-    <details><summary>Posso criar qualquer tipo de série?</summary><p>Sim: aventura, fantasia, escola, mistério, humor. Você escolhe o tema, os personagens e o tom.</p></details>
     <details><summary>Como recebo o kit?</summary><p>Logo depois do pagamento você recebe no e-mail o acesso à área de membros, com o PDF e a skill para baixar.</p></details>
   </div>
 </section>
@@ -501,17 +399,6 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (calmo) { tr.removeAttribute('autoplay'); tr.pause(); tr.controls = true; som.hidden = true; }
 const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (calmo) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .25 });
 document.querySelectorAll('video').forEach(v => { if (calmo && v !== tr) v.controls = true; vio.observe(v); });
-// monta o episódio: [botão, trecho do pedido, imagem do cenário]
-const OPS = {
-  quem: [['Uma entregadora', 'uma entregadora da madrugada'], ['Um aprendiz de mago', 'um aprendiz de mago que só tira nota 2'], ['Três amigos', 'três amigos que nunca leem a placa'], ['Um avô congelado', 'um avô que ficou 100 anos congelado']],
-  onde: [['Cidade à noite', 'numa cidade à noite', 'turno-a'], ['Caverna', 'numa caverna cheia de cristais', 'caverna'], ['Deserto', 'no meio do deserto', 'rei-a'], ['Vila na neve', 'numa vila coberta de neve', 'vila-a'], ['Castelo', 'perto de um castelo antigo', 'escola'], ['Vulcão', 'no pé de um vulcão', 'forja-vulcao']],
-  erro: [['Um portal abre', 'um portal abre do nada'], ['Aparece um chefão', 'um rei gosma gigante bloqueia o caminho'], ['Alguém de capuz', 'alguém de capuz já sabe o nome de todo mundo'], ['A bateria acaba', 'só restam 3% de bateria']]
-};
-for (const g in OPS) document.querySelector(`[data-g=${g}]`).innerHTML = OPS[g].map((o, i) => `<label><input type="radio" id="${g}${i}" name="${g}" value="${i}"${i ? '' : ' checked'}><span>${o[0]}</span></label>`).join('');
-const pega = g => OPS[g][+$('form').elements[g].value];
-function monta() { const o = pega('onde'); $('texto').innerHTML = `Cria uma série animada sobre <b>${pega('quem')[1]}</b>. A história começa <b>${o[1]}</b> e <b>${pega('erro')[1]}</b>. Faz o episódio 1.`; $('cen').src = `img/v2/${o[2]}.jpg`; $('copiar').textContent = 'Copiar o texto'; }
-$('form').onchange = monta; $('form').onsubmit = e => e.preventDefault(); monta();
-$('copiar').onclick = async () => { try { await navigator.clipboard.writeText($('texto').textContent); $('copiar').textContent = 'Texto copiado ✓'; } catch { getSelection().selectAllChildren($('texto')); $('copiar').textContent = 'Selecionado, é só copiar'; } };
 // botão fixo do celular
 const fixa = $('fixa'), naTela = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight - 40 && r.bottom > 0; };
 const barra = () => fixa.classList.toggle('on', !naTela($('cta1')) && !naTela($('oferta')));
