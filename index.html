@@ -410,6 +410,52 @@ $('copiar').onclick = async () => { try { await navigator.clipboard.writeText($(
 const fixa = $('fixa'), naTela = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight - 40 && r.bottom > 0; };
 const barra = () => fixa.classList.toggle('on', !naTela($('cta1')) && !naTela($('oferta')));
 addEventListener('scroll', barra, { passive: true }); addEventListener('resize', barra); barra();
+// pop-up de volta: quem clicou num kit, foi pro checkout e voltou pra página sem comprar
+(() => {
+  const OFERTA = 'https://pay.cakto.com.br/3cequbr'; // Kit Completo por R$ 14,90
+  const TXT = {
+    essencial: { t: 'Leve o Kit <em>Completo</em><br>por só <em>+ R$ 5</em>.', s: 'Em vez do Essencial (R$ 9,90), leve <b>tudo</b>: guia, skill, <b>5 séries prontas</b> e o caderno de bônus.', b: 'Quero o Completo por R$ 14,90', n: 'Você paga só R$ 5 a mais · acesso imediato · garantia de 7 dias' },
+    completo: { t: 'Não deixe sua série<br>para <em>depois</em>.', s: 'Liberamos uma condição só para você terminar agora: <b>25% OFF</b> no Kit Completo.', b: 'Quero com 25% OFF', n: 'Guia + skill + 5 séries + bônus · acesso imediato · garantia de 7 dias' }
+  };
+  const ss = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(a => a.addEventListener('click', () => {
+    if (a.href.includes('3cequbr')) return;
+    ss.set('av_kit', a.href.includes('3fwr849') ? 'completo' : 'essencial'); ss.set('av_saiu', Date.now());
+  }));
+  function mostra() {
+    const kit = ss.get('av_kit'); if (!kit || ss.get('av_pop')) return;
+    if (Date.now() - (+ss.get('av_saiu') || 0) < 1500) return; // ainda nem saiu de verdade
+    ss.set('av_pop', 1); const c = TXT[kit];
+    const d = document.createElement('div'); d.className = 'volta'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<div class="volta-c"><button class="volta-x" aria-label="Fechar">×</button><span class="tag">Espera</span><h2>${c.t}</h2><p>${c.s}</p>
+      <div class="volta-p"><s>R$ 19,90</s><strong>R$ 14,90</strong></div>
+      <a class="btn full" href="${OFERTA}" target="_blank" rel="noopener">${c.b} →</a>
+      <button class="volta-nao">Não, obrigado</button><small>${c.n}</small></div>`;
+    document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
+    const fecha = () => { d.classList.remove('on'); setTimeout(() => d.remove(), 250); };
+    d.querySelector('.volta-x').onclick = fecha; d.querySelector('.volta-nao').onclick = fecha; d.querySelector('a').addEventListener('click', fecha);
+    d.onclick = e => { if (e.target === d) fecha(); };
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') mostra(); });
+  addEventListener('pageshow', mostra); addEventListener('focus', mostra);
+})();
 </script>
+<style>
+.volta{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:18px;background:rgba(8,5,14,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.volta.on{opacity:1}
+.volta-c{position:relative;width:min(460px,100%);text-align:center;background:linear-gradient(180deg,#1f1533,#120b1f);border:1px solid var(--linha);border-radius:18px;padding:34px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(14px);transition:transform .25s}
+.volta.on .volta-c{transform:none}
+.volta-x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--mut);font-size:30px;line-height:1;cursor:pointer}
+.volta h2{font:400 clamp(30px,7vw,38px)/1.08 Georgia,"Times New Roman",serif;text-transform:none;color:#fff;margin:18px 0 12px}
+.volta h2 em{color:var(--m2)}
+.volta p{color:var(--mut);font-size:17px;line-height:1.45;margin:0}
+.volta p b{color:var(--txt)}
+.volta-p{display:flex;justify-content:center;align-items:baseline;gap:14px;margin:20px 0 18px}
+.volta-p s{color:var(--mut);font-size:20px}
+.volta-p strong{font:800 58px/1 var(--titulo);color:#fff}
+.volta .btn{font-size:20px}
+.volta-nao{display:block;margin:12px auto 8px;background:none;border:0;color:var(--mut);text-decoration:underline;font-size:15px;cursor:pointer}
+.volta small{display:block;color:var(--mut);opacity:.8;font-size:12.5px}
+</style>
 </body>
 </html>
